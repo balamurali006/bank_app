@@ -1,0 +1,97 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+    <div>
+        <h2>Account Management</h2>
+        <p>View, manage, and configure all your bank accounts.</p>
+    </div>
+    
+    <!-- Top Action Buttons -->
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="showAddAccountModal()">+ Open New Account</button>
+    </div>
+</div>
+
+<!-- Add Account Modal/Dropdown logic embedded inline -->
+<div id="addAccountForm" class="card" style="display: none; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+    <h3 style="margin-bottom: 1rem;">Open a New Account</h3>
+    <form action="{{ url_for('add_account') }}" method="POST" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 250px;">
+            <label>Select Account Type</label>
+            <select name="account_type" required>
+                <option value="Savings">Savings Account</option>
+                <option value="Current">Current Account</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+        <button type="button" class="btn btn-outline" onclick="hideAddAccountModal()">Cancel</button>
+    </form>
+</div>
+
+<div class="accounts-grid" style="margin-top: 0;">
+    {% for acc in accounts %}
+    <div class="account-card" style="cursor: pointer; padding-bottom: 4.5rem; transition: transform 0.2s;" onclick="toggleManage('manage-{{ acc.id }}')" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div class="account-card-header">
+            <span class="account-type">{{ acc.account_type }} Account</span>
+            <span style="font-size: 1.25rem;">🏦</span>
+        </div>
+        
+        <p class="account-number">{{ acc.masked_number }}</p>
+        
+        <p style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem;" class="text-muted">Available Balance</p>
+        <h2 class="balance">${{ "%.2f"|format(acc.balance) }}</h2>
+        <p class="ifsc-code" style="margin-bottom: 0;">IFSC: {{ acc.ifsc_code }}</p>
+
+        <!-- Manage Panel (Hidden by default) -->
+        <div id="manage-{{ acc.id }}" style="display: none; position: absolute; bottom: 0; left: 0; width: 100%; background: var(--bg-color); border-top: 1px solid var(--border); padding: 1rem;" onclick="event.stopPropagation();">
+            <div style="display: flex; gap: 0.5rem; height: 35px;">
+                <a href="{{ url_for('deposit', account_id=acc.id) }}" class="btn btn-primary" style="flex: 1; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; padding: 0;">Deposit</a>
+                
+                <a href="{{ url_for('withdraw', account_id=acc.id) }}" class="btn btn-primary" style="flex: 1; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; padding: 0; background: #3B82F6;">Withdraw</a>
+
+                <form action="{{ url_for('delete_account', account_id=acc.id) }}" method="POST" style="flex: 1; margin: 0;" onsubmit="return confirm('Are you sure you want to permanently close this account?');">
+                    <button type="submit" class="btn" style="width: 100%; height: 100%; background: var(--danger); color: white; font-size: 0.8rem; padding: 0;">Close</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Hint text -->
+        <div style="position: absolute; bottom: 1.25rem; width: calc(100% - 3rem); text-align: center; color: var(--primary); font-weight: 600; font-size: 0.85rem;" id="hint-{{ acc.id }}">
+            Click to Manage Configuration &darr;
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function showAddAccountModal() {
+    document.getElementById('addAccountForm').style.display = 'block';
+}
+
+function hideAddAccountModal() {
+    document.getElementById('addAccountForm').style.display = 'none';
+}
+
+function toggleManage(id) {
+    const el = document.getElementById(id);
+    const hint = document.getElementById('hint-' + id.split('-')[1]);
+    
+    // Auto-close others
+    document.querySelectorAll('[id^="manage-"]').forEach(panel => {
+        if (panel.id !== id) {
+            panel.style.display = 'none';
+            document.getElementById('hint-' + panel.id.split('-')[1]).style.display = 'block';
+        }
+    });
+
+    if (el.style.display === 'none') {
+        el.style.display = 'block';
+        hint.style.display = 'none';
+    } else {
+        el.style.display = 'none';
+        hint.style.display = 'block';
+    }
+}
+</script>
+{% endblock %}

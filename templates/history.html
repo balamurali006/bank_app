@@ -1,0 +1,49 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Transaction History</h2>
+    <p>View all deposits, withdrawals, and transfers across your accounts.</p>
+</div>
+
+<div class="card">
+    <div class="table-responsive" style="margin-top: 0;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Account No.</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in transactions %}
+                <tr>
+                    <td>{{ tx.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td style="font-family: monospace; color: var(--text-muted);">{{ tx.account_number }} ({{ tx.account_type }})</td>
+                    <td style="text-transform: capitalize;">
+                        {% if tx.type == 'deposit' %}
+                            <span class="badge badge-success">Deposit</span>
+                        {% elif tx.type == 'withdraw' %}
+                            <span class="badge badge-danger">Withdrawal</span>
+                        {% else %}
+                            <span class="badge" style="background:#E2E8F0; color:#475569;">Transfer</span>
+                        {% endif %}
+                    </td>
+                    <td><span class="text-success" style="font-size: 0.85rem;">{{ tx.status }}</span></td>
+                    <td style="text-align: right; font-weight: bold;" class="{% if tx.type == 'deposit' %}text-success{% else %}text-danger{% endif %}">
+                        {% if tx.type == 'deposit' %}+{% else %}-{% endif %}${{ "%.2f"|format(tx.amount) }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">No transaction history found. Start by making a deposit.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Union Trust Bank Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if request.endpoint not in ['login', 'register'] %}
+    <!-- Full-Width Top Header -->
+    <header class="top-header">
+        <div class="header-container">
+            <!-- Logo Array -->
+            <a href="{{ url_for('index') }}" class="logo-area">
+                <div style="background: var(--accent); color: white; padding: 0.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                    <span style="font-weight: 800; font-size: 1.4rem; color: var(--primary);">NEXUS BANK</span>
+                    <span style="font-size: 0.65rem; color: var(--accent); letter-spacing: 0.5px; font-weight: 600;">GOOD PEOPLE TO BANK WITH</span>
+                </div>
+            </a>
+            
+            <!-- Context Switcher -->
+            <nav class="center-nav">
+                <a href="#" class="active">Personal</a>
+                <a href="#">Corporate</a>
+                <a href="#">International</a>
+                <a href="#">NRI</a>
+            </nav>
+            
+            <!-- Quick Tools -->
+            <div class="right-nav">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                <a href="#" style="color: var(--text-main); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Contact Us</a>
+                <a href="{{ url_for('profile') if g.user else url_for('login') }}" class="btn-internet-banking">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Internet Banking
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Horizontal Menu Bar -->
+    <div class="menu-outer">
+        <nav class="horizontal-menu">
+            <ul>
+                <li><a href="{{ url_for('accounts') }}">Accounts & Deposit <span class="arrow">&#9662;</span></a></li>
+                <li><a href="#">Loan <span class="arrow">&#9662;</span></a></li>
+                <li><a href="#">Cards <span class="arrow">&#9662;</span></a></li>
+                <li><a href="#">Digital Banking <span class="arrow">&#9662;</span></a></li>
+                <li><a href="#">Invest & Insure <span class="arrow">&#9662;</span></a></li>
+                <li><a href="{{ url_for('transactions') }}">History <span class="arrow">&#9662;</span></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Active Main Viewport -->
+    <main class="page-content" style="background: var(--bg-light); min-height: 70vh;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container" style="max-width: 1400px; margin: 1rem auto; padding: 0 2rem;">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #0A192F; color: white; padding: 3rem 2rem; margin-top: auto;">
+        <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between;">
+            <div>
+                <h3 style="margin-bottom: 1rem; color: var(--accent);">Nexus Bank Ltd.</h3>
+                <p style="font-size: 0.85rem; color: #8892B0; max-width: 300px;">Providing world-class corporate and retail banking services to over 50 million customers worldwide.</p>
+            </div>
+            <div style="text-align: right;">
+                <p style="font-size: 0.85rem; color: #8892B0;">&copy; 2026 Nexus Bank Ltd. All Rights Reserved.</p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <a href="#" style="color: white; font-size: 0.85rem; text-decoration: none;">Privacy Policy</a>
+                    <a href="#" style="color: white; font-size: 0.85rem; text-decoration: none;">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+{% else %}
+    <!-- Isolated Auth layout completely removes navbar distraction -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div style="position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 100;">
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block auth_content %}{% endblock %}
+{% endif %}
+
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.flash').forEach(el => {
+            el.style.display = 'none';
+        });
+    }, 5000);
+</script>
+</body>
+</html>

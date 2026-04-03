@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Fund Transfer</h2>
+    <p>Transfer funds instantly between your accounts</p>
+</div>
+
+<div class="card" style="max-width: 600px;">
+    {% if accounts|length < 2 %}
+        <p style="color: var(--text-muted);">You need at least two accounts to perform a transfer.</p>
+    {% else %}
+    <form action="{{ url_for('transfer') }}" method="POST">
+        <div class="form-group">
+            <label for="from_account_id">From Account</label>
+            <select name="from_account_id" id="from_account_id" required>
+                {% for acc in accounts %}
+                    <option value="{{ acc.id }}" {% if request.args.get('from_account_id')|string == acc.id|string %}selected{% endif %}>{{ acc.account_type }} - {{ acc.account_number }} (Bal: ${{ "%.2f"|format(acc.balance) }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="to_account_id">To Account</label>
+            <select name="to_account_id" id="to_account_id" required>
+                {% for acc in accounts %}
+                    <option value="{{ acc.id }}">{{ acc.account_type }} - {{ acc.account_number }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="amount">Transfer Amount ($)</label>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" required placeholder="0.00">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Execute Transfer</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

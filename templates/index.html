@@ -1,0 +1,101 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Hero Banner Slider Emulation -->
+    <div class="hero-banner">
+        <div class="hero-content">
+            <span style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: bold; margin-bottom: 1rem; display: inline-block;">NEW OFFER</span>
+            <h1 class="hero-title">Experience Banking<br>Beyond Boundaries.</h1>
+            <p style="font-size: 1.1rem; opacity: 0.95; max-width: 500px;">Secure, fast, and unified digital banking for the modern era. Apply for our gold-tier corporate loans today with 8% flat interest.</p>
+            <button class="hero-btn">Discover More</button>
+        </div>
+        
+        <!-- Sliding arrows overlay -->
+        <div style="position: absolute; bottom: 20px; right: 20px; z-index: 10; display: flex; gap: 10px;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; color: white;">&larr;</div>
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: white; color: var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">&rarr;</div>
+        </div>
+    </div>
+    
+    <!-- Quick Access Lateral Nav -->
+    <div class="quick-access-stack">
+        <a href="#" class="quick-card">
+            <div class="quick-icon">🌐</div>
+            <span>Online Services</span>
+        </a>
+        <a href="#" class="quick-card">
+            <div class="quick-icon">📝</div>
+            <span>Apply Online</span>
+        </a>
+        <a href="#" class="quick-card">
+            <div class="quick-icon">📈</div>
+            <span>Rates & Charges</span>
+        </a>
+        <a href="#" class="quick-card">
+            <div class="quick-icon">📍</div>
+            <span>Branch Locator</span>
+        </a>
+    </div>
+</div>
+
+<!-- Primary Services Grid Matrix -->
+<div class="services-section">
+    <h2 class="services-title">Explore Our Products</h2>
+    <div class="services-grid layout-4">
+        <div class="service-card">
+            <div style="font-size: 2.8rem; margin-bottom: 1rem;">💼</div>
+            <h3>Accounts & Deposit</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Grow your savings securely with attractive interest rates and premium privileges.</p>
+        </div>
+        <div class="service-card">
+            <div style="font-size: 2.8rem; margin-bottom: 1rem;">🚗</div>
+            <h3>Retail Loan</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Quick processing for Home, Auto, and Personal needs directly to your account.</p>
+        </div>
+        <div class="service-card">
+            <div style="font-size: 2.8rem; margin-bottom: 1rem;">🏭</div>
+            <h3>MSME Loan</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Empowering your business growth with robust, scalable commercial financing.</p>
+        </div>
+        <div class="service-card">
+            <div style="font-size: 2.8rem; margin-bottom: 1rem;">🪙</div>
+            <h3>Gold Loan</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Instant cash disbursements evaluated fairly against your gold ornaments.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Logged In User Functionality (Merged securely to bottom of dashboard) -->
+{% if accounts %}
+<div class="services-section" style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 3rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem;">
+        <div>
+            <h2 class="services-title" style="margin-bottom: 0.5rem; color: #111;">My Active Accounts Matrix</h2>
+            <p style="color: var(--text-muted);">Total Portfolio Balance: <strong>${{ "%.2f"|format(total_balance) }}</strong></p>
+        </div>
+        <a href="{{ url_for('accounts') }}" class="btn-internet-banking" style="background: white; color: var(--primary); border: 2px solid var(--primary);">Manage Portfolios &rarr;</a>
+    </div>
+
+    <div class="services-grid layout-3">
+        {% for acc in accounts %}
+        <div class="service-card dynamic-account" style="text-align: left; background: white; border: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <span class="account-badge">{{ acc.account_type }}</span>
+                <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">IFSC: <span style="color: var(--accent);">{{ acc.ifsc_code }}</span></span>
+            </div>
+            
+            <p style="font-family: monospace; font-size: 1.15rem; color: var(--text-main); margin-bottom: 0.5rem; letter-spacing: 1px;">{{ acc.masked_number }}</p>
+            <h2 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 2.2rem;">${{ "%.2f"|format(acc.balance) }}</h2>
+            
+            <div style="display: flex; gap: 0.5rem;">
+                <a href="{{ url_for('deposit', account_id=acc.id) }}" class="btn-internet-banking" style="flex: 1; text-align: center; justify-content: center; background: var(--bg-light); color: var(--primary); border: 1px solid var(--border);">Deposit</a>
+                <a href="{{ url_for('withdraw', account_id=acc.id) }}" class="btn-internet-banking" style="flex: 1; text-align: center; justify-content: center; background: var(--bg-light); color: var(--primary); border: 1px solid var(--border);">Withdraw</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

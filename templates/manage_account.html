@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-header" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h2>Manage Account</h2>
+        <p>Advanced settings for <strong>{{ account.name }}</strong> (Acc: {{ account.account_number }})</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-primary btn-outline">⬅️ Back to Dashboard</a>
+</div>
+
+<div class="grid-layout">
+    <!-- Left Column: Basics -->
+    <div class="sidebar">
+        <div class="glass-card form-card" style="margin-bottom: 2rem;">
+            <h3>Rename Account</h3>
+            <form action="{{ url_for('manage_account', account_id=account.id) }}" method="POST">
+                <input type="hidden" name="action" value="rename">
+                <div class="form-group">
+                    <label for="new_name">Account Alias / Name</label>
+                    <input type="text" id="new_name" name="new_name" value="{{ account.name }}" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Name</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right Column: Danger -->
+    <div class="main-content">
+        <div class="glass-card form-card">
+            <h3 style="color: var(--danger);">Close Account</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; text-align: center;">
+                Closing this account will permanently erase its transaction history.
+            </p>
+            <form action="{{ url_for('manage_account', account_id=account.id) }}" method="POST" onsubmit="return confirm('WARNING: Are you sure you want to completely close this account? Any remaining balance will disappear.');">
+                <input type="hidden" name="action" value="delete">
+                <button type="submit" class="btn btn-danger">Close Account</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

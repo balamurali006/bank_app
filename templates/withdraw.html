@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Make a Withdrawal</h2>
+    <p>Withdraw funds securely from your account</p>
+</div>
+
+<div class="card" style="max-width: 600px;">
+    <form action="{{ url_for('withdraw') }}" method="POST">
+        <div class="form-group">
+            <label for="account_id">Select Account to Withdraw From</label>
+            <select name="account_id" id="account_id" required>
+                {% for acc in accounts %}
+                    <option value="{{ acc.id }}" {% if request.args.get('account_id')|int == acc.id %}selected{% endif %}>{{ acc.account_type }} - {{ acc.account_number }} (Avail: ${{ "%.2f"|format(acc.balance) }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="amount">Withdrawal Amount ($)</label>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" required placeholder="0.00">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Process Withdrawal</button>
+    </form>
+</div>
+{% endblock %}

@@ -201,7 +201,7 @@ def deposit():
                     cursor.execute("INSERT INTO transactions (account_id, type, amount) VALUES (%s, 'deposit', %s)", (account_id, amount))
                     connection.commit()
                     flash(f"Successfully deposited ${amount:.2f}", "success")
-                    return redirect(url_for('index'))
+                    return redirect(url_for('accounts'))
     finally:
         connection.close()
     return render_template('deposit.html', accounts=accounts, action="Deposit")
@@ -230,7 +230,7 @@ def withdraw():
                     cursor.execute("INSERT INTO transactions (account_id, type, amount) VALUES (%s, 'withdraw', %s)", (account_id, amount))
                     connection.commit()
                     flash(f"Successfully withdrew ${amount:.2f}", "success")
-                    return redirect(url_for('index'))
+                    return redirect(url_for('accounts'))
     finally:
         connection.close()
     return render_template('withdraw.html', accounts=accounts, action="Withdraw")
@@ -263,12 +263,17 @@ def transfer():
                         cursor.execute("INSERT INTO transactions (account_id, type, amount) VALUES (%s, 'transfer', %s)", (from_account_id, amount))
                         connection.commit()
                         flash(f"Successfully transferred ${amount:.2f}", "success")
-                        return redirect(url_for('index'))
+                        return redirect(url_for('accounts'))
                     else:
                         flash("Insufficient funds.", "error")
     finally:
         connection.close()
     return render_template('transfer.html', accounts=accounts)
+
+@app.route('/loans')
+def loans():
+    if g.user is None: return redirect(url_for('login'))
+    return render_template('loans.html')
 
 @app.route('/transactions')
 def transactions():
@@ -320,6 +325,25 @@ def profile():
     finally:
         connection.close()
     return render_template('profile.html', accounts=accounts)
+
+@app.route('/delete-user', methods=['POST'])
+def delete_user_account():
+    if g.user is None: return redirect(url_for('login'))
+    
+    connection = get_db_connection()
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("DELETE FROM users WHERE id = %s", (g.user['id'],))
+            connection.commit()
+    except Exception as e:
+        flash(f"Error deleting account: {e}", "error")
+        return redirect(url_for('profile'))
+    finally:
+        connection.close()
+        
+    session.clear()
+    flash("Your account and all associated data have been permanently deleted.", "success")
+    return redirect(url_for('register'))
 
 if __name__ == '__main__':
     app.run(debug=True)

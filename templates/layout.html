@@ -1,29 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Union Trust Bank Network</title>
+    <title>Nexus Bank</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-{% if request.endpoint not in ['login', 'register'] %}
+    {% if request.endpoint not in ['login', 'register'] %}
     <!-- Full-Width Top Header -->
     <header class="top-header">
         <div class="header-container">
             <!-- Logo Array -->
             <a href="{{ url_for('index') }}" class="logo-area">
-                <div style="background: var(--accent); color: white; padding: 0.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                <div
+                    style="background: var(--accent); color: white; padding: 0.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18" />
+                        <path d="M3 10h18" />
+                        <path d="M5 6l7-3 7 3" />
+                        <path d="M4 10v11" />
+                        <path d="M20 10v11" />
+                        <path d="M8 14v3" />
+                        <path d="M12 14v3" />
+                        <path d="M16 14v3" />
+                    </svg>
                 </div>
                 <div style="display: flex; flex-direction: column; line-height: 1.1;">
                     <span style="font-weight: 800; font-size: 1.4rem; color: var(--primary);">NEXUS BANK</span>
-                    <span style="font-size: 0.65rem; color: var(--accent); letter-spacing: 0.5px; font-weight: 600;">GOOD PEOPLE TO BANK WITH</span>
+                    <span
+                        style="font-size: 0.65rem; color: var(--accent); letter-spacing: 0.5px; font-weight: 600;">GOOD
+                        PEOPLE TO BANK WITH</span>
                 </div>
             </a>
-            
+
             <!-- Context Switcher -->
             <nav class="center-nav">
                 <a href="#" class="active">Personal</a>
@@ -31,18 +46,43 @@
                 <a href="#">International</a>
                 <a href="#">NRI</a>
             </nav>
-            
+
             <!-- Quick Tools -->
             <div class="right-nav">
-                <div class="search-bar">
-                    <input type="text" placeholder="Search...">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="siteSearchInput" placeholder="Search products, services..."
+                            autocomplete="off" style="width: 220px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <!-- Suggestion panel dynamically fed via JS -->
+                    <div class="search-suggestions" id="searchSuggestions"></div>
                 </div>
-                <a href="#" style="color: var(--text-main); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Contact Us</a>
+                <a href="#"
+                    style="color: var(--text-main); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Contact
+                    Us</a>
                 <a href="{{ url_for('profile') if g.user else url_for('login') }}" class="btn-internet-banking">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    Internet Banking
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Manage Profile
                 </a>
+                {% if g.user %}
+                <a href="{{ url_for('logout') }}" class="btn-internet-banking"
+                    style="background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 0.5rem 1rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Logout
+                </a>
+                {% endif %}
             </div>
         </div>
     </header>
@@ -51,11 +91,183 @@
     <div class="menu-outer">
         <nav class="horizontal-menu">
             <ul>
-                <li><a href="{{ url_for('accounts') }}">Accounts & Deposit <span class="arrow">&#9662;</span></a></li>
-                <li><a href="#">Loan <span class="arrow">&#9662;</span></a></li>
-                <li><a href="#">Cards <span class="arrow">&#9662;</span></a></li>
-                <li><a href="#">Digital Banking <span class="arrow">&#9662;</span></a></li>
-                <li><a href="#">Invest & Insure <span class="arrow">&#9662;</span></a></li>
+                <li>
+                    <a href="{{ url_for('accounts') }}">Accounts & Deposit <span class="arrow">&#9662;</span></a>
+                    <div class="mega-dropdown">
+                        <div class="mega-left">
+                            <ul>
+                                <li><a href="#">Saving Account</a></li>
+                                <li><a href="#">Current Account</a></li>
+                                <li><a href="#">Term Deposit</a></li>
+                                <li><a href="#">Salary Account</a></li>
+                                <li><a href="{{ url_for('transfer') }}">Self Transfer</a></li>
+                                <li><a href="#">Locker Service</a></li>
+                                <li><a href="#">Positive Pay System</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-right">
+                            <div class="mega-card">
+                                <h4>Premium Savings</h4>
+                                <p>High interest, low minimum balance</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Corporate Current</h4>
+                                <p>Seamless high-volume transactions</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Fixed Deposit</h4>
+                                <p>Lock-in interest with max security</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Safe Deposit Locker</h4>
+                                <p>Absolute security for valuables</p>
+                            </div>
+                            <div class="view-all-link"><a href="{{ url_for('accounts') }}">View All Products &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="{{ url_for('loans') }}">Loan <span class="arrow">&#9662;</span></a>
+                    <div class="mega-dropdown">
+                        <div class="mega-left">
+                            <ul>
+                                <li><a href="#">Retail Loan</a></li>
+                                <li><a href="#">MSME Loan</a></li>
+                                <li><a href="#">Agri Business</a></li>
+                                <li><a href="#">Gold Loan</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-right">
+                            <div class="mega-card">
+                                <h4>Home Loan</h4>
+                                <p>Build your dream home</p><a href="#"
+                                    style="color:var(--accent); font-size:0.8rem; margin-top:0.3rem; display:inline-block; font-weight:700;">More
+                                    »</a>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Vehicle Loan</h4>
+                                <p>Drive away today</p><a href="#"
+                                    style="color:var(--accent); font-size:0.8rem; margin-top:0.3rem; display:inline-block; font-weight:700;">More
+                                    »</a>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Education Loan</h4>
+                                <p>Fund your future</p><a href="#"
+                                    style="color:var(--accent); font-size:0.8rem; margin-top:0.3rem; display:inline-block; font-weight:700;">More
+                                    »</a>
+                            </div>
+                            <div class="view-all-link"><a href="{{ url_for('loans') }}">View All Products &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Cards <span class="arrow">&#9662;</span></a>
+                    <div class="mega-dropdown">
+                        <div class="mega-left">
+                            <ul>
+                                <li><a href="#">Debit Cards</a></li>
+                                <li><a href="#">Credit Cards</a></li>
+                                <li><a href="#">Gift Cards</a></li>
+                                <li><a href="#">Rewards & Offers</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-right">
+                            <div class="mega-card">
+                                <h4>Platinum Debit</h4>
+                                <p>Global acceptance</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Rewards Credit</h4>
+                                <p>Earn points on every purchase</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Forex Elite</h4>
+                                <p>0% markup on international trips</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Corporate Card</h4>
+                                <p>Manage expenses efficiently</p>
+                            </div>
+                            <div class="view-all-link"><a href="#">View All Products &rarr;</a> <a href="#"
+                                    style="margin-left: 10px;">View All List &rarr;</a></div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Digital Banking <span class="arrow">&#9662;</span></a>
+                    <div class="mega-dropdown align-right">
+                        <div class="mega-left">
+                            <ul>
+                                <li><a href="#">App Banking</a></li>
+                                <li><a href="#">Internet Banking</a></li>
+                                <li><a href="#">Doorstep Banking</a></li>
+                                <li><a href="#">Account Aggregators</a></li>
+                                <li><a href="#">ATM Banking</a></li>
+                                <li><a href="#">Self Service Banking</a></li>
+                                <li><a href="#">Explore Digital Banking</a></li>
+                                <li><a href="#">Aadhaar Services</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-right">
+                            <div class="mega-card">
+                                <h4>UPI</h4>
+                                <p>Instant secure money transfers 24x7</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Virtual Connect</h4>
+                                <p>Bank from anywhere safely with video</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Credit Card Services</h4>
+                                <p>Manage your credit limits instantly</p>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Voice Banking</h4>
+                                <p>Hands-free intelligent banking assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Invest & Insure <span class="arrow">&#9662;</span></a>
+                    <div class="mega-dropdown align-right">
+                        <div class="mega-left">
+                            <ul>
+                                <li><a href="#">Wealth Management</a></li>
+                                <li><a href="#">Government Schemes</a></li>
+                                <li><a href="#">Financial Inclusion</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-right">
+                            <div class="mega-card">
+                                <h4>Life Insurance</h4>
+                                <p>Secure your family's future</p>
+                                <a href="#"
+                                    style="color:var(--accent); font-size:0.8rem; margin-top:0.3rem; display:inline-block; font-weight:700;">More
+                                    »</a>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Health Insurance</h4>
+                                <p>Comprehensive robust medical coverage</p>
+                                <a href="#"
+                                    style="color:var(--accent); font-size:0.8rem; margin-top:0.3rem; display:inline-block; font-weight:700;">More
+                                    »</a>
+                            </div>
+                            <div class="mega-card">
+                                <h4>Mutual Funds</h4>
+                                <p>Grow your wealth systematically</p>
+                                <a href="#"
+                                    style="color:var(--accent); font-size:0.8rem; margin-top:0.3rem; display:inline-block; font-weight:700;">More
+                                    »</a>
+                            </div>
+                            <div class="view-all-link">
+                                <a href="#">View All List &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
                 <li><a href="{{ url_for('transactions') }}">History <span class="arrow">&#9662;</span></a></li>
             </ul>
         </nav>
@@ -64,13 +276,13 @@
     <!-- Active Main Viewport -->
     <main class="page-content" style="background: var(--bg-light); min-height: 70vh;">
         {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                <div class="flash-container" style="max-width: 1400px; margin: 1rem auto; padding: 0 2rem;">
-                {% for category, message in messages %}
-                    <div class="flash flash-{{ category }}">{{ message }}</div>
-                {% endfor %}
-                </div>
-            {% endif %}
+        {% if messages %}
+        <div class="flash-container" style="max-width: 1400px; margin: 1rem auto; padding: 0 2rem;">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
         {% endwith %}
 
         {% block content %}{% endblock %}
@@ -81,7 +293,8 @@
         <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between;">
             <div>
                 <h3 style="margin-bottom: 1rem; color: var(--accent);">Nexus Bank Ltd.</h3>
-                <p style="font-size: 0.85rem; color: #8892B0; max-width: 300px;">Providing world-class corporate and retail banking services to over 50 million customers worldwide.</p>
+                <p style="font-size: 0.85rem; color: #8892B0; max-width: 300px;">Providing world-class corporate and
+                    retail banking services to over 50 million customers worldwide.</p>
             </div>
             <div style="text-align: right;">
                 <p style="font-size: 0.85rem; color: #8892B0;">&copy; 2026 Nexus Bank Ltd. All Rights Reserved.</p>
@@ -93,27 +306,108 @@
         </div>
     </footer>
 
-{% else %}
+    {% else %}
     <!-- Isolated Auth layout completely removes navbar distraction -->
     {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div style="position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 100;">
-            {% for category, message in messages %}
-                <div class="flash flash-{{ category }}">{{ message }}</div>
-            {% endfor %}
-            </div>
-        {% endif %}
+    {% if messages %}
+    <div
+        style="position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 100;">
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
     {% endwith %}
 
     {% block auth_content %}{% endblock %}
-{% endif %}
+    {% endif %}
 
-<script>
-    setTimeout(() => {
-        document.querySelectorAll('.flash').forEach(el => {
-            el.style.display = 'none';
-        });
-    }, 5000);
-</script>
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll('.flash').forEach(el => {
+                el.style.display = 'none';
+            });
+        }, 5000);
+
+        // Intelligent Global Search Engine
+        const searchInput = document.getElementById('siteSearchInput');
+        const searchSuggestions = document.getElementById('searchSuggestions');
+
+        if (searchInput && searchSuggestions) {
+            // App Database Knowledge Map
+            const searchableItems = [
+                { name: "My Accounts", category: "Accounts", url: "{{ url_for('accounts') }}" },
+                { name: "Cash Deposit", category: "Services", url: "{{ url_for('deposit') }}" },
+                { name: "Cash Withdraw", category: "Services", url: "{{ url_for('withdraw') }}" },
+                { name: "Self Transfer", category: "Services", url: "{{ url_for('transfer') }}" },
+                { name: "Transaction History", category: "Services", url: "{{ url_for('transactions') }}" },
+                { name: "Manage Profile", category: "Profile", url: "{{ url_for('profile') }}" },
+                { name: "Personal Loan", category: "Loans", url: "{{ url_for('loans') }}" },
+                { name: "Home Loan", category: "Loans", url: "{{ url_for('loans') }}" },
+                { name: "Vehicle Loan", category: "Loans", url: "{{ url_for('loans') }}" },
+                { name: "Education Loan", category: "Loans", url: "{{ url_for('loans') }}" },
+                { name: "Debit Card", category: "Cards", url: "#" },
+                { name: "Credit Card", category: "Cards", url: "#" },
+                { name: "Gift Card", category: "Cards", url: "#" },
+                { name: "Digital UPI", category: "Digital Banking", url: "#" },
+                { name: "Internet Banking", category: "Digital Banking", url: "#" },
+                { name: "ATM Banking Interface", category: "Digital Banking", url: "#" },
+                { name: "Life Insurance", category: "Invest & Insure", url: "#" },
+                { name: "Health Insurance", category: "Invest & Insure", url: "#" },
+                { name: "Mutual Funds", category: "Invest & Insure", url: "#" }
+            ];
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                if (query.length < 1) {
+                    searchSuggestions.style.display = 'none';
+                    return;
+                }
+
+                const matches = searchableItems.filter(item => item.name.toLowerCase().includes(query));
+
+                if (matches.length > 0) {
+                    // Group by structural category
+                    const groups = {};
+                    matches.forEach(item => {
+                        if (!groups[item.category]) groups[item.category] = [];
+                        groups[item.category].push(item);
+                    });
+
+                    let html = '';
+                    for (const [category, items] of Object.entries(groups)) {
+                        html += `<div class="search-category">${category}</div>`;
+                        items.forEach(item => {
+                            const regex = new RegExp(`(${query})`, 'gi');
+                            const highlightedName = item.name.replace(regex, '<span class="highlight">$1</span>');
+                            html += `
+                            <a href="${item.url}" class="suggestion-item">
+                                <span class="suggestion-icon">➤</span>
+                                <div style="font-size: 0.9rem;">${highlightedName}</div>
+                            </a>
+                        `;
+                        });
+                    }
+                    searchSuggestions.innerHTML = html;
+                    searchSuggestions.style.display = 'block';
+                } else {
+                    searchSuggestions.innerHTML = `<div style="padding: 1rem; color: var(--text-muted); font-size: 0.9rem; text-align: center;">No matches found. Try another service!</div>`;
+                    searchSuggestions.style.display = 'block';
+                }
+            });
+
+            // Safe Focus out collapsing mechanism
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchSuggestions.contains(e.target)) {
+                    searchSuggestions.style.display = 'none';
+                }
+            });
+
+            searchInput.addEventListener('focus', () => {
+                if (searchInput.value.trim().length > 0) searchSuggestions.style.display = 'block';
+            });
+        }
+    </script>
 </body>
+
 </html>

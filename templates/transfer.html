@@ -1,12 +1,12 @@
 {% extends 'layout.html' %}
 
 {% block content %}
-<div class="page-header">
+<div class="page-header" style="max-width: 600px; margin: 2rem auto; text-align: center;">
     <h2>Fund Transfer</h2>
     <p>Transfer funds instantly between your accounts</p>
 </div>
 
-<div class="card" style="max-width: 600px;">
+<div class="card" style="max-width: 600px; margin: 0 auto 3rem auto; display: block;">
     {% if accounts|length < 2 %}
         <p style="color: var(--text-muted);">You need at least two accounts to perform a transfer.</p>
     {% else %}

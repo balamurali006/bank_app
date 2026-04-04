@@ -1,12 +1,12 @@
 {% extends 'layout.html' %}
 
 {% block content %}
-<div class="page-header">
+<div class="page-header" style="max-width: 600px; margin: 2rem auto; text-align: center;">
     <h2>Make a Withdrawal</h2>
     <p>Withdraw funds securely from your account</p>
 </div>
 
-<div class="card" style="max-width: 600px;">
+<div class="card" style="max-width: 600px; margin: 0 auto 3rem auto; display: block;">
     <form action="{{ url_for('withdraw') }}" method="POST">
         <div class="form-group">
             <label for="account_id">Select Account to Withdraw From</label>
